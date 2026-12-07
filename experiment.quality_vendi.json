@@ -1,0 +1,93 @@
+{
+  "pool_path": "data/CleanedData.csv",
+  "features": [
+    "x1",
+    "x2",
+    "x3",
+    "x4",
+    "x5",
+    "x6",
+    "x7",
+    "x8",
+    "x9",
+    "x10",
+    "x11",
+    "x12"
+  ],
+  "initial_paths": [],
+  "initial_size": 26,
+  "id_column": "Unnamed: 0",
+  "target": "y",
+  "direction": "maximize",
+  "rounds": 1,
+  "batch_size": 26,
+  "measurement_mode": "sequential",
+  "refresh_agents_each_stage": false,
+  "seed": 42,
+  "output_directory": "results/cleaned_full_001",
+  "facility": {
+    "policy": "quality_vendi",
+    "ei_weight": 0.5,
+    "stakeholder_weight": 0.5,
+    "xi": 0.01,
+    "pca_components": 3,
+    "gamma": 0.3333333333333333,
+    "scale_features": false,
+    "sigma_floor": 1e-05,
+    "calibration_checkpoints": [
+      10,
+      20
+    ],
+    "calibration_threshold": 0.5
+  },
+  "agents": [
+    {
+      "agent_id": "gp",
+      "model": "gp",
+      "seed": 42,
+      "parameters": {
+        "backend": "gpytorch",
+        "training_iter": 100
+      },
+      "agent_type": "model"
+    },
+    {
+      "agent_id": "bijector",
+      "model": "bijector",
+      "seed": 43,
+      "agent_type": "model"
+    },
+    {
+      "agent_id": "xgb",
+      "model": "xgb",
+      "seed": 44,
+      "agent_type": "model"
+    },
+    {
+      "agent_id": "chebyshev",
+      "model": "chebyshev",
+      "seed": 45,
+      "parameters": {
+        "degree": 10
+      },
+      "agent_type": "model"
+    },
+    {
+      "agent_id": "lorenz",
+      "model": "lorenz",
+      "seed": 46,
+      "parameters": {
+        "epochs": 9000,
+        "n_models": 5,
+        "steps": 20
+      },
+      "agent_type": "model"
+    }
+  ],
+  "analysis_metrics": [
+    "measurement_count",
+    "best_observed",
+    "proposal_statistics"
+  ],
+  "extension_modules": []
+}
